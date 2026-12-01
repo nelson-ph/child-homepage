@@ -28,4 +28,4 @@ gh repo create child-homepage --public --source . --push
 gh api repos/{owner}/child-homepage/pages -X POST -f "source[branch]=main" -f "source[path]=/"
 ```
 
-Then set `https://<user>.github.io/child-homepage/` as the Edge start page and add `<user>.github.io` to the Family Safety allow-list.
+Then set `https://nelson-ph.github.io/child-homepage/` as the Edge start page and add `nelson-ph.github.io` to the Family Safety allow-list.
