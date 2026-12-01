@@ -1,0 +1,68 @@
+CHILD-FRIENDLY EDGE LEARNING ENVIRONMENT
+French • English • Portuguese | Windows 11 | Lightweight edition
+
+FILES
+- index.html: lightweight homepage (HTML/CSS + small inline script; no images,
+  fonts, analytics, tracking scripts or external assets)
+- bookmarks.html: importable Edge bookmarks grouped by subject
+- SETUP-GUIDE.txt: installation and parental-control instructions
+
+INSTALL THE HOMEPAGE
+1. Extract this folder to a permanent location, e.g. Documents\Learning Home.
+2. Open index.html in Microsoft Edge to check it.
+3. In Edge, open Settings and more (...) > Settings > Start, home, and new tabs.
+4. Under "When Edge starts", choose "Open these pages" and add the local
+   index.html page. You can copy its file:/// address from the Edge address bar.
+   If your Edge version or policy does not accept a file URL, use the bookmarks
+   bar as the starting point instead.
+
+IMPORT BOOKMARKS
+1. In Edge, go to Settings > Profiles > Import browser data.
+2. Choose the option to import Favorites/bookmarks from an HTML file.
+3. Select bookmarks.html.
+4. Press Ctrl+Shift+B to show the Favourites bar.
+
+WINDOWS CHILD ACCOUNT
+1. Open Windows Settings > Accounts > Family.
+2. Add the child's Microsoft account to your Microsoft family.
+3. Sign into Windows with the child's account.
+4. Keep adult administrator credentials private.
+5. Manage settings at https://family.microsoft.com/.
+
+APPROVED-WEBSITES-ONLY FILTERING
+In Microsoft Family Safety, open the child's profile and enable web/search
+filtering and the "Only use allowed websites" (allow-list) setting, if available.
+Keep the child signed into Edge using their child Microsoft account. Test each
+approved site from the child's account.
+
+SUGGESTED DOMAINS TO REVIEW FOR THE ALLOW-LIST
+qwantjunior.com
+kiddle.co
+anton.app
+khanacademy.org
+lumni.fr
+logicieleducatif.fr
+lesfondamentaux.reseau-canope.fr
+bbc.co.uk
+escolavirtual.pt
+ensina.rtp.pt
+scratch.mit.edu
+code.org
+typingclub.com
+natgeokids.com
+earth.google.com
+tate.org.uk
+autodraw.com
+
+IMPORTANT
+- This homepage is only a launcher; it does not itself block other websites.
+- Family Safety filtering features can vary by region, account and product
+  version. Confirm the current controls in your Family Safety dashboard.
+- Some sites may link to other domains or use external login/media services.
+  Do not broadly allow extra domains automatically; review them first.
+- Check whether Escola Virtual requires a subscription or school login.
+- Review Qwant Junior and Kiddle yourself and test search results with the child.
+  A child-oriented search engine is a useful layer, not a guarantee of safety.
+- Some learning platforms include user-generated content, external links,
+  accounts or chat features. Review settings and supervise appropriately.
+- Keep Windows and Edge updated; use a standard (non-admin) child account.

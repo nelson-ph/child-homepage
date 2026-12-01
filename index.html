@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Mon espace</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px 16px 32px;font:18px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#24324a;background:#f4f7fb}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:1.9rem;line-height:1.2;margin:0}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:.9rem;font-weight:700;padding:6px 12px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#24324a;border-color:#24324a;color:#fff}
+form{display:flex;gap:8px;margin:22px 0 8px}
+input[type=search]{flex:1;min-width:0;font:inherit;padding:12px 16px;border:2px solid #cfdbeb;border-radius:14px;background:#fff;color:#24324a}
+form button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:14px;background:#2f6fd0;color:#fff;cursor:pointer}
+.idea{margin:20px 0;padding:14px 18px;background:#fff8e1;border-radius:14px;font-size:1.1rem}
+.word{margin:-8px 0 20px;padding:12px 18px;background:#eef6ee;border-radius:14px;font-size:.95rem}
+.idea button{font:inherit;font-size:.85rem;margin-left:6px;padding:4px 12px;border:2px solid #ecd9a0;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;background:#fff;border:2px solid #e3eaf3;border-radius:16px;color:inherit;text-decoration:none}
+.feature{grid-column:1/-1}
+.feature .tile{background:#fff4f8;border-color:#f6d3e2}
+.tile:hover{border-color:#9dbbe8}
+.ico{font-size:2rem;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.tile b{display:block;font-size:1.05rem}
+.tile small{display:block;color:#5d6b80;font-size:.85rem}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.more{margin-top:14px;text-align:center}
+.more button{font:inherit;font-size:.95rem;padding:8px 16px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.safe{margin-top:28px;color:#5d6b80;font-size:.9rem;text-align:center}
+@media (max-width:480px){body{font-size:17px}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="hello">Bonjour ! 👋</h1>
+    <div class="langs" role="group" aria-label="Langue / Language / Língua">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+
+  <form action="https://www.qwantjunior.com/" method="get" role="search">
+    <input type="search" name="q" id="q" placeholder="Chercher…" aria-label="Chercher" autocomplete="off">
+    <button type="submit" id="go">🔎</button>
+  </form>
+
+  <div class="idea" id="idea" hidden><span id="ideaText"></span> <button type="button" id="reroll"></button></div>
+
+  <p class="word" id="word" hidden></p>
+
+  <ul class="grid" id="tiles">
+    <!-- Fallback when JavaScript is off: show everything. -->
+    <li><a class="tile" href="https://anton.app/"><span class="ico">🔢</span><span><b>ANTON</b></span></a></li>
+    <li><a class="tile" href="https://www.lumni.fr/"><span class="ico">📺</span><span><b>Lumni</b></span></a></li>
+    <li><a class="tile" href="https://www.bbc.co.uk/bitesize"><span class="ico">📘</span><span><b>BBC Bitesize</b></span></a></li>
+    <li><a class="tile" href="https://ensina.rtp.pt/1-ciclo/"><span class="ico">📗</span><span><b>RTP Ensina</b></span></a></li>
+    <li><a class="tile" href="https://scratch.mit.edu/"><span class="ico">🐱</span><span><b>Scratch</b></span></a></li>
+    <li><a class="tile" href="https://www.natgeokids.com/"><span class="ico">🦁</span><span><b>Nat Geo Kids</b></span></a></li>
+  </ul>
+
+  <p class="more"><button type="button" id="shuffle" hidden>🔄 Autres idées</button></p>
+
+  <p class="safe" id="safe">🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte.</p>
+</div>
+
+<script>
+(function () {
+  // One entry per site. "t" = subject key, so each load shows one site per subject.
+  var SITES = [
+    {t:"math", i:"🔢", n:"ANTON", u:"https://anton.app/"},
+    {t:"math", i:"🧮", n:"Khan Academy", u:"https://www.khanacademy.org/"},
+    {t:"fr",   i:"📺", n:"Lumni", u:"https://www.lumni.fr/"},
+    {t:"fr",   i:"✏️", n:"Logiciel Éducatif", u:"https://www.logicieleducatif.fr/"},
+    {t:"fr",   i:"🎬", n:"Les fondamentaux", u:"https://www.lesfondamentaux.reseau-canope.fr/"},
+    {t:"en",   i:"📘", n:"BBC Bitesize", u:"https://www.bbc.co.uk/bitesize"},
+    {t:"pt",   i:"📗", n:"RTP Ensina", u:"https://ensina.rtp.pt/1-ciclo/"},
+    {t:"pt",   i:"🏫", n:"Escola Virtual", u:"https://www.escolavirtual.pt/"},
+    {t:"code", i:"🐱", n:"Scratch", u:"https://scratch.mit.edu/"},
+    {t:"code", i:"🧩", n:"Code.org", u:"https://code.org/"},
+    {t:"code", i:"⌨️", n:"TypingClub", u:"https://www.typingclub.com/"},
+    {t:"world",i:"🦁", n:"Nat Geo Kids", u:"https://www.natgeokids.com/"},
+    {t:"world",i:"🌍", n:"Google Earth", u:"https://earth.google.com/web/"},
+    {t:"art",  i:"🎨", n:"RTP Ensina · Pintura", u:"https://ensina.rtp.pt/tema/pintura/"},
+    {t:"art",  i:"🖼️", n:"Tate Kids", u:"https://www.tate.org.uk/kids"},
+    {t:"art",  i:"✍️", n:"AutoDraw", u:"https://www.autodraw.com/"}
+  ];
+
+  // Creative prompt generator (drawing + stories / legends). Pieces combine randomly.
+  var P = {
+    fr: {story:"✍️ Écris une légende :", draw:"🎨 Dessine :", btn:"🎲 Nouvelle idée",
+         who:["un dragon timide","une sorcière qui a peur du noir","un chevalier minuscule","une licorne qui ne sait pas voler","un renard magicien","une petite fille qui parle aux arbres"],
+         where:["dans un château sous la mer","sur une île qui flotte","dans une forêt de cristal","au sommet d’un volcan","dans une ville de nuages"],
+         what:["cherche un trésor perdu","doit réveiller la lune","a volé une étoile","garde une porte secrète","veut devenir ami avec un géant"]},
+    en: {story:"✍️ Write a legend:", draw:"🎨 Draw:", btn:"🎲 New idea",
+         who:["a shy dragon","a witch who is scared of the dark","a tiny knight","a unicorn who can’t fly","a magician fox","a girl who talks to trees"],
+         where:["in a castle under the sea","on a floating island","in a crystal forest","on top of a volcano","in a city made of clouds"],
+         what:["is looking for a lost treasure","must wake up the moon","stole a star","guards a secret door","wants to befriend a giant"]},
+    pt: {story:"✍️ Escreve uma lenda:", draw:"🎨 Desenha:", btn:"🎲 Nova ideia",
+         who:["um dragão tímido","uma bruxa com medo do escuro","um cavaleiro minúsculo","um unicórnio que não sabe voar","uma raposa mágica","uma menina que fala com as árvores"],
+         where:["num castelo debaixo do mar","numa ilha que flutua","numa floresta de cristal","no topo de um vulcão","numa cidade de nuvens"],
+         what:["procura um tesouro perdido","tem de acordar a lua","roubou uma estrela","guarda uma porta secreta","quer ser amigo de um gigante"]}
+  };
+  // Word of the day: curated, kid-safe, offline (no external API).
+  var W = {
+    fr: {label:"📖 Mot du jour", list:[
+      ["Légende","Histoire très ancienne, souvent magique, racontée de génération en génération."],
+      ["Palette","Plaque où le peintre mélange ses couleurs."],
+      ["Intrépide","Qui n’a pas peur du danger."],
+      ["Grimoire","Livre de formules magiques."],
+      ["Aquarelle","Peinture faite avec des couleurs diluées dans l’eau."],
+      ["Éblouir","Briller si fort qu’on a du mal à regarder."],
+      ["Énigme","Question mystérieuse qu’il faut deviner."],
+      ["Croquis","Dessin rapide, fait en quelques traits."],
+      ["Chimère","Créature imaginaire faite de plusieurs animaux."],
+      ["Murmurer","Parler tout doucement."]]},
+    en: {label:"📖 Word of the day", list:[
+      ["Legend","A very old story, often magical, told again and again over the years."],
+      ["Palette","A board where a painter mixes colours."],
+      ["Fearless","Not afraid of danger."],
+      ["Quest","A long journey to find or do something important."],
+      ["Watercolour","Paint mixed with water to make soft colours."],
+      ["Dazzling","So bright it is hard to look at."],
+      ["Riddle","A tricky question you have to guess."],
+      ["Sketch","A quick drawing made with a few lines."],
+      ["Enchanted","Under a magic spell."],
+      ["Whisper","To speak very softly."]]},
+    pt: {label:"📖 Palavra do dia", list:[
+      ["Lenda","História muito antiga, muitas vezes mágica, contada de geração em geração."],
+      ["Paleta","Placa onde o pintor mistura as cores."],
+      ["Destemido","Que não tem medo do perigo."],
+      ["Feitiço","Palavras mágicas que fazem acontecer coisas."],
+      ["Aguarela","Pintura feita com cores misturadas com água."],
+      ["Deslumbrante","Tão bonito ou brilhante que nos espanta."],
+      ["Enigma","Pergunta misteriosa que é preciso adivinhar."],
+      ["Esboço","Desenho rápido feito com poucos traços."],
+      ["Quimera","Criatura imaginária feita de vários animais."],
+      ["Sussurrar","Falar muito baixinho."]]}
+  };
+  var wordIdx = Math.floor(Math.random() * 10);
+
+  function prompt() {
+    var p = P[lang], story = Math.random() < 0.5;
+    return story ? p.story + " " + pick(p.who) + " " + pick(p.where) + " " + pick(p.what) + "."
+                 : p.draw + " " + pick(p.who) + " " + pick(p.where) + ".";
+  }
+
+  var T = {
+    fr: {hello:["Bonjour !","Salut !","Coucou !"], search:"Chercher…", more:"🔄 Autres idées",
+         safe:"🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte.",
+         subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin"},
+         ideas:["Lis 10 pages d’un livre.","Dessine ton animal préféré.","Compte de 3 en 3 jusqu’à 60.","Apprends un mot nouveau en anglais.","Écris 3 phrases sur ta journée.","Trouve un pays que tu ne connais pas sur la carte.","Fabrique un petit jeu sur Scratch."]},
+    en: {hello:["Hello!","Hi there!","Welcome!"], search:"Search…", more:"🔄 Other ideas",
+         safe:"🛡️ A site asks for a password, money or a download? Ask an adult.",
+         subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art"},
+         ideas:["Read 10 pages of a book.","Draw your favourite animal.","Count in 3s up to 60.","Learn a new word in French.","Write 3 sentences about your day.","Find a country you don’t know on the map.","Make a small game in Scratch."]},
+    pt: {hello:["Olá!","Bom dia!","Bem-vindo!"], search:"Pesquisar…", more:"🔄 Outras ideias",
+         safe:"🛡️ Um site pede uma palavra-passe, dinheiro ou uma transferência? Pede a um adulto.",
+         subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura"},
+         ideas:["Lê 10 páginas de um livro.","Desenha o teu animal preferido.","Conta de 3 em 3 até 60.","Aprende uma palavra nova em inglês.","Escreve 3 frases sobre o teu dia.","Descobre no mapa um país que não conheces.","Cria um pequeno jogo no Scratch."]}
+  };
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var lang = store("lang") || (navigator.language || "fr").slice(0, 2);
+  if (!T[lang]) lang = "fr";
+  var current = [];
+
+  function shuffleTiles() {
+    var bySubject = {};
+    SITES.forEach(function (s) { (bySubject[s.t] = bySubject[s.t] || []).push(s); });
+    current = Object.keys(bySubject).map(function (k) { return pick(bySubject[k]); });
+    // Art first, shown as a wide featured tile (what the child loves most).
+    current.sort(function (a, b) { return (b.t === "art") - (a.t === "art"); });
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById("hello").textContent = pick(t.hello) + " 👋";
+    document.getElementById("q").placeholder = t.search;
+    document.getElementById("q").setAttribute("aria-label", t.search);
+    document.getElementById("go").setAttribute("aria-label", t.search);
+    document.getElementById("shuffle").textContent = t.more;
+    document.getElementById("safe").textContent = t.safe;
+    var idea = document.getElementById("idea");
+    // 2 loads in 3: creative prompt (what the child loves). Otherwise a general idea.
+    document.getElementById("ideaText").textContent = Math.random() < 0.67 ? prompt() : "💡 " + pick(t.ideas);
+    document.getElementById("reroll").textContent = P[lang].btn;
+    idea.hidden = false;
+    var w = W[lang].list[wordIdx % W[lang].list.length], we = document.getElementById("word");
+    we.innerHTML = "<span></span> <b></b> — <span></span>";
+    we.children[0].textContent = W[lang].label + (lang === "fr" ? " :" : ":");
+    we.children[1].textContent = w[0];
+    we.children[2].textContent = w[1];
+    we.hidden = false;
+
+    var ul = document.getElementById("tiles");
+    ul.innerHTML = "";
+    current.forEach(function (s) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.className = "tile"; a.href = s.u;
+      a.innerHTML = '<span class="ico" aria-hidden="true"></span><span><b></b><small></small></span>';
+      a.querySelector(".ico").textContent = s.i;
+      a.querySelector("b").textContent = s.n;
+      a.querySelector("small").textContent = t.subj[s.t];
+      if (s.t === "art") li.className = "feature";
+      li.appendChild(a); ul.appendChild(li);
+    });
+
+    var btns = document.querySelectorAll(".langs button");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === lang);
+  }
+
+  document.querySelector(".langs").addEventListener("click", function (e) {
+    var l = e.target.getAttribute && e.target.getAttribute("data-lang");
+    if (l && T[l]) { lang = l; store("lang", l); render(); }
+  });
+  var sh = document.getElementById("shuffle");
+  sh.hidden = false;
+  sh.addEventListener("click", function () { shuffleTiles(); render(); });
+  document.getElementById("reroll").addEventListener("click", function () {
+    document.getElementById("ideaText").textContent = prompt();
+  });
+
+  shuffleTiles();
+  render();
+})();
+</script>
+</body>
+</html>
