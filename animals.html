@@ -17,6 +17,8 @@ h1{font-size:1.9rem;line-height:1.2;margin:0}
 .home{display:inline-block;margin-bottom:8px;color:#2f6fd0;font-weight:700;text-decoration:none}
 .langs{display:flex;gap:6px}
 .langs button{font:inherit;font-size:.9rem;font-weight:700;padding:6px 12px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.langs button{display:inline-flex;align-items:center;gap:6px}
+.langs .flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
 .langs button[aria-pressed="true"]{background:#24324a;border-color:#24324a;color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
 input[type=search],select{font:inherit;padding:10px 14px;border:2px solid #cfdbeb;border-radius:14px;background:#fff;color:#24324a;min-width:0}
@@ -60,9 +62,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="top">
     <h1 id="title">🦁 Animaux</h1>
     <div class="langs" role="group" aria-label="Langue / Language / Língua">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" data-lang="fr" aria-pressed="true"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>FR</button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg>EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1.2" height="2" fill="#006600"/><rect x="1.2" width="1.8" height="2" fill="#ff0000"/><circle cx="1.2" cy="1" r=".32" fill="#ffcc00"/></svg>PT</button>
     </div>
   </div>
 
