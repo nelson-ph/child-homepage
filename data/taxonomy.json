@@ -1,0 +1,27 @@
+{
+  "categories": {
+    "mammal":       { "fr": "Mammifères",     "en": "Mammals",      "pt": "Mamíferos" },
+    "bird":         { "fr": "Oiseaux",        "en": "Birds",        "pt": "Aves" },
+    "reptile":      { "fr": "Reptiles",       "en": "Reptiles",     "pt": "Répteis" },
+    "amphibian":    { "fr": "Amphibiens",     "en": "Amphibians",   "pt": "Anfíbios" },
+    "fish":         { "fr": "Poissons",       "en": "Fish",         "pt": "Peixes" },
+    "insect":       { "fr": "Insectes",       "en": "Insects",      "pt": "Insetos" },
+    "invertebrate": { "fr": "Petites bêtes",  "en": "Sea & garden creatures", "pt": "Bichinhos" }
+  },
+  "habitats": {
+    "savanna":    { "fr": "Savane",        "en": "Savanna",     "pt": "Savana" },
+    "rainforest": { "fr": "Jungle",        "en": "Rainforest",  "pt": "Selva" },
+    "forest":     { "fr": "Forêt",         "en": "Forest",      "pt": "Floresta" },
+    "grassland":  { "fr": "Prairie",       "en": "Grassland",   "pt": "Pradaria" },
+    "desert":     { "fr": "Désert",        "en": "Desert",      "pt": "Deserto" },
+    "mountain":   { "fr": "Montagne",      "en": "Mountains",   "pt": "Montanha" },
+    "polar":      { "fr": "Pôles",         "en": "Polar",       "pt": "Polos" },
+    "ocean":      { "fr": "Océan",         "en": "Ocean",       "pt": "Oceano" },
+    "wetland":    { "fr": "Rivières & lacs", "en": "Rivers & lakes", "pt": "Rios e lagos" },
+    "farm":       { "fr": "Ferme",         "en": "Farm",        "pt": "Quinta" },
+    "home":       { "fr": "Maison",        "en": "Home",        "pt": "Casa" }
+  },
+  "tags": {
+    "endangered": { "fr": "À protéger", "en": "Needs protection", "pt": "Precisa de proteção" }
+  }
+}

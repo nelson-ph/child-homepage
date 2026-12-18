@@ -32,6 +32,19 @@ Parent also wants moral values taught through tales, with African / Caribbean ro
 
 Subjects: math, fr, en, pt, code, world, art, tales (African tales & values). Labels per language in `T[lang].subj` — add one there when adding a subject.
 
+## Animal gallery (`animals.html`)
+
+Separate page (keeps the homepage one calm screen), linked by a last tile on the homepage. Same-origin `fetch("animals.json")` (like `vocab.json`; does not work from `file://`), saved copy in `localStorage` (`animals-json`) shown first, then refreshed. Photos are local files in `img/animals/` (so no new allow-list domain). Router is `#<id>` for the detail view. Emoji shown if a photo fails.
+
+- `data/seed/*.json` = hand-written text (source of truth). `data/taxonomy.json` = category / habitat / tag labels.
+- `scripts/build-animals.mjs` (run locally, macOS `sips`) merges them into `animals.json` and downloads photos from Wikimedia Commons with licence and credit. Never edit `animals.json` by hand. See README.
+- Tag `endangered` (`"r":1` in seed) = IUCN Vulnerable or worse; shown as "needs protection".
+- Photo credits are text, not links, on purpose: commons.wikimedia.org is not on the allow-list.
+
+## Map quiz (`geography.html`)
+
+Own page embedding an iframe of `world-geography.com/<continent>-map-quiz/?embed=1`. Continent of the week (Monday start): africa, americas, europe, asia, oceania, cycling. Homepage tile shows ~1 load in 3 (`Math.random() < 0.34`). Only page with an external asset; `world-geography.com` must be on the allow-list. Quiz UI is English only.
+
 ## Other files
 
 - `vocab.json`: trilingual words. Each word: `id` (unique, never reuse), `category` (key of `categories`), `english`, `portuguese` (European PT, nouns with article), `french` (nouns with article), `example` {english, portuguese, french}. Words are interleaved by category so each day mixes topics; append new words in the same mixed order. Order change shifts which words fall on which day.

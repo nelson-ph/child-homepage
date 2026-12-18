@@ -33,6 +33,12 @@ form button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radiu
 .vocab details{display:inline;margin-left:6px}
 .vocab summary{display:inline;cursor:pointer;color:#2f6fd0;font-size:.9rem}
 .vocab button,.idea button{font:inherit;font-size:.85rem;margin-left:6px;padding:4px 12px;border:2px solid #ecd9a0;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.animal{display:flex;align-items:center;gap:14px;margin:-8px 0 20px;padding:10px 14px 10px 10px;background:#fff;border:2px solid #e3eaf3;border-radius:14px;color:inherit;text-decoration:none}
+.animal:hover{border-color:#9dbbe8}
+.animal img{flex:none;width:112px;height:84px;object-fit:cover;border-radius:10px;background:#e8eef7}
+.animal small{display:block;color:#5d6b80;font-size:.85rem}
+.animal b{display:block;font-size:1.05rem}
+.animal span span{display:block;font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;background:#fff;border:2px solid #e3eaf3;border-radius:16px;color:inherit;text-decoration:none}
 .feature{grid-column:1/-1}
@@ -75,6 +81,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
 
   <p class="word" id="word" hidden></p>
 
+  <a class="animal" id="animal" href="animals.html" hidden>
+    <img id="animalImg" alt="" width="112" height="84">
+    <span><small id="animalLabel"></small><b id="animalName"></b><span id="animalFact"></span></span>
+  </a>
+
   <ul class="grid" id="tiles">
     <!-- Fallback when JavaScript is off: show everything. -->
     <li><a class="tile" href="https://anton.app/"><span class="ico">🔢</span><span><b>ANTON</b></span></a></li>
@@ -84,6 +95,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     <li><a class="tile" href="https://scratch.mit.edu/"><span class="ico">🐱</span><span><b>Scratch</b></span></a></li>
     <li><a class="tile" href="https://www.natgeokids.com/"><span class="ico">🦁</span><span><b>Nat Geo Kids</b></span></a></li>
     <li><a class="tile" href="https://global-asp.github.io/storybooks-african-languages/"><span class="ico">🌳</span><span><b>Storybooks</b></span></a></li>
+    <li><a class="tile" href="animals.html"><span class="ico">🦁</span><span><b>Animaux</b></span></a></li>
   </ul>
 
   <p class="more"><button type="button" id="shuffle" hidden>🔄 Autres idées</button></p>
@@ -183,19 +195,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     fr: {hello:["Bonjour !","Salut !","Coucou !"], search:"Chercher…", more:"🔄 Autres idées",
          safe:"🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte.",
          vocab:{title:"📚 5 mots du jour",hint:"✍️ Invente une phrase avec chaque mot.",rev:"🔁 Révision de la semaine",revHint:"Te souviens-tu ? Dis chaque mot dans les deux autres langues, puis écris une phrase.",show:"Voir",more:"🎲 Autres mots"},
-         subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin",tales:"Contes & valeurs"},
+         subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin",tales:"Contes & valeurs",animals:"Animaux",geo:"Carte du monde"},
          ideas:["Lis 10 pages d’un livre.","Dessine ton animal préféré.","Compte de 3 en 3 jusqu’à 60.","Apprends un mot nouveau en anglais.","Écris 3 phrases sur ta journée.","Trouve un pays que tu ne connais pas sur la carte.","Fabrique un petit jeu sur Scratch."],
          values:["Anansi voulait garder toute la sagesse pour lui. Et toi, qu’as-tu partagé aujourd’hui ?","Écris une histoire où quelqu’un est courageux sans se battre.","Dessine quelqu’un qui aide un autre sans rien attendre en retour.","Raconte une fois où tu as dit la vérité alors que c’était difficile.","Compère Lapin est malin… mais est-il toujours gentil ? Écris ce que tu en penses.","Écris un mot gentil pour quelqu’un de ta famille.","Invente une fable avec une tortue : quelle est sa leçon ?"]},
     en: {hello:["Hello!","Hi there!","Welcome!"], search:"Search…", more:"🔄 Other ideas",
          safe:"🛡️ A site asks for a password, money or a download? Ask an adult.",
          vocab:{title:"📚 5 words of the day",hint:"✍️ Make up a sentence with each word.",rev:"🔁 Weekly review",revHint:"Do you remember? Say each word in the other two languages, then write a sentence.",show:"Show",more:"🎲 Other words"},
-         subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art",tales:"Tales & values"},
+         subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art",tales:"Tales & values",animals:"Animals",geo:"World map"},
          ideas:["Read 10 pages of a book.","Draw your favourite animal.","Count in 3s up to 60.","Learn a new word in French.","Write 3 sentences about your day.","Find a country you don’t know on the map.","Make a small game in Scratch."],
          values:["Anansi wanted to keep all the wisdom for himself. What did you share today?","Write a story where someone is brave without fighting.","Draw someone helping another person without expecting anything back.","Tell about a time you told the truth even though it was hard.","Compère Lapin is clever… but is he always kind? Write what you think.","Write a kind note for someone in your family.","Make up a fable about a tortoise: what is its lesson?"]},
     pt: {hello:["Olá!","Bom dia!","Bem-vindo!"], search:"Pesquisar…", more:"🔄 Outras ideias",
          safe:"🛡️ Um site pede uma palavra-passe, dinheiro ou uma transferência? Pede a um adulto.",
          vocab:{title:"📚 5 palavras do dia",hint:"✍️ Inventa uma frase com cada palavra.",rev:"🔁 Revisão da semana",revHint:"Lembras-te? Diz cada palavra nas outras duas línguas e depois escreve uma frase.",show:"Ver",more:"🎲 Outras palavras"},
-         subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura",tales:"Contos & valores"},
+         subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura",tales:"Contos & valores",animals:"Animais",geo:"Mapa do mundo"},
          ideas:["Lê 10 páginas de um livro.","Desenha o teu animal preferido.","Conta de 3 em 3 até 60.","Aprende uma palavra nova em inglês.","Escreve 3 frases sobre o teu dia.","Descobre no mapa um país que não conheces.","Cria um pequeno jogo no Scratch."],
          values:["O Anansi queria guardar toda a sabedoria só para ele. E tu, o que partilhaste hoje?","Escreve uma história em que alguém é corajoso sem lutar.","Desenha alguém a ajudar outra pessoa sem esperar nada em troca.","Conta uma vez em que disseste a verdade mesmo sendo difícil.","O Compère Lapin é esperto… mas será sempre simpático? Escreve o que pensas.","Escreve uma mensagem simpática para alguém da tua família.","Inventa uma fábula com uma tartaruga: qual é a lição?"]}
   };
@@ -248,6 +260,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
       ul.appendChild(li);
     });
     document.getElementById("vocab").hidden = false;
+  }
+
+  // Animal of the week, from animals.json. Same animal all week (date-based, nothing stored);
+  // x37 walks the 103 animals in a scrambled order without repeating (103 is prime).
+  var AW = {fr:"🐾 Animal de la semaine", en:"🐾 Animal of the week", pt:"🐾 Animal da semana"}, animalWeek = null;
+  function renderAnimal() {
+    var a = animalWeek, box = document.getElementById("animal");
+    if (!a) return;
+    var img = document.getElementById("animalImg");
+    box.href = "animals.html#" + a.id;
+    document.getElementById("animalLabel").textContent = AW[lang];
+    document.getElementById("animalName").textContent = a.name[lang];
+    document.getElementById("animalFact").textContent = a.funFact[lang];
+    if (a.image) { img.hidden = false; img.src = a.image.url; img.onerror = function () { img.hidden = true; }; } else img.hidden = true;
+    box.hidden = false;
   }
 
   function shuffleTiles() {
@@ -308,7 +335,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
       if (s.t === "art") li.className = "feature";
       li.appendChild(a); ul.appendChild(li);
     });
+    // Animal gallery (own page, photos stored in this repo). Always shown, always last.
+    var an = document.createElement("li"), al = document.createElement("a");
+    al.className = "tile"; al.href = "animals.html";
+    al.innerHTML = '<span class="ico" aria-hidden="true">🦁</span><span><b></b></span>';
+    al.querySelector("b").textContent = t.subj.animals;
+    an.appendChild(al); ul.appendChild(an);
+    // Map quiz (own page, continent of the week). Shown ~1 load in 3, so it stays a treat.
+    if (Math.random() < 0.34) {
+      var gl = document.createElement("li"), ga = document.createElement("a");
+      ga.className = "tile"; ga.href = "geography.html";
+      ga.innerHTML = '<span class="ico" aria-hidden="true">🗺️</span><span><b></b></span>';
+      ga.querySelector("b").textContent = t.subj.geo;
+      gl.appendChild(ga); ul.appendChild(gl);
+    }
 
+    renderAnimal();
     var btns = document.querySelectorAll(".langs button");
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === lang);
   }
@@ -335,6 +377,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
   load("vocab.json", function (d) {
     if (!d.words || !d.words.length) return;
     vocab = d; pickVocab(); renderVocab(); renderWord();
+  });
+  load("animals.json", function (d) {
+    if (!d.animals || !d.animals.length) return;
+    animalWeek = d.animals[(today().week * 37) % d.animals.length]; renderAnimal();
   });
   load("proverbs.json", function (d) {
     if (!d.proverbs || !d.proverbs.length) return;

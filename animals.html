@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Animaux</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px 16px 32px;font:18px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#24324a;background:#f4f7fb}
+[hidden]{display:none!important}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:1.9rem;line-height:1.2;margin:0}
+.home{display:inline-block;margin-bottom:8px;color:#2f6fd0;font-weight:700;text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:.9rem;font-weight:700;padding:6px 12px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#24324a;border-color:#24324a;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+input[type=search],select{font:inherit;padding:10px 14px;border:2px solid #cfdbeb;border-radius:14px;background:#fff;color:#24324a;min-width:0}
+input[type=search]{flex:1 1 220px}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:14px;background:#2f6fd0;color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:inherit;font-size:.95rem;padding:6px 14px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.chip[aria-pressed="true"]{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.count{margin:0 0 12px;color:#5d6b80;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.card{display:block;height:100%;background:#fff;border:2px solid #e3eaf3;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:#9dbbe8}
+.pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e8eef7}
+.ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:#e8eef7;font-size:3.5rem;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.card .txt{display:block;padding:10px 14px 12px}
+.card b{display:block;font-size:1.05rem}
+.card small{display:block;color:#5d6b80;font-size:.85rem}
+.more{margin:16px 0 0;text-align:center}
+.more button,.back button{font:inherit;font-size:.95rem;padding:8px 18px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.msg{padding:14px 18px;background:#fff8e1;border-radius:14px}
+.detail{background:#fff;border:2px solid #e3eaf3;border-radius:16px;overflow:hidden}
+.detail .pic,.detail .ph{aspect-ratio:3/2;max-height:480px}
+.detail .body{padding:16px 20px 20px}
+.detail h2{font-size:1.7rem;line-height:1.2;margin:0}
+.sci{margin:2px 0 10px;color:#5d6b80;font-style:italic}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.badge{padding:3px 12px;border-radius:999px;background:#eef3fb;font-size:.85rem;font-weight:700}
+.badge.protect{background:#eef6ee}
+.fact{margin:14px 0;padding:14px 18px;background:#fff8e1;border-radius:14px;font-size:1.2rem}
+.fact b{display:block;font-size:1rem}
+.credit{margin:10px 0 0;color:#5d6b80;font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.safe{margin-top:28px;color:#5d6b80;font-size:.9rem;text-align:center}
+@media (max-width:480px){body{font-size:17px}h1{font-size:1.5rem}.grid{grid-template-columns:repeat(2,1fr)}.card .txt{padding:8px 10px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" id="home" href="index.html">← Accueil</a>
+  <div class="top">
+    <h1 id="title">🦁 Animaux</h1>
+    <div class="langs" role="group" aria-label="Langue / Language / Língua">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+
+  <noscript><p class="msg">JavaScript est nécessaire pour cette page. / JavaScript is needed for this page. / É preciso JavaScript nesta página.</p></noscript>
+  <p class="msg" id="error" hidden></p>
+
+  <section id="listView" hidden>
+    <div class="tools">
+      <input type="search" id="q" autocomplete="off">
+      <select id="habitat"></select>
+      <button type="button" class="btn" id="random"></button>
+    </div>
+    <div class="chips" id="cats" role="group"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="more"><button type="button" id="showMore" hidden></button></p>
+  </section>
+
+  <article id="detailView" hidden></article>
+
+  <p class="safe" id="safe"></p>
+</div>
+
+<script>
+(function () {
+  // Texts of the page itself. Animal texts come from animals.json (fr / en / pt).
+  var T = {
+    fr: {title:"Animaux", home:"← Accueil", search:"Chercher un animal…", all:"Tous", anyHabitat:"Partout dans le monde", random:"🎲 Surprends-moi",
+         protect:"🛡️ À protéger", more:"Voir plus", none:"Aucun animal trouvé. Essaie un autre mot !", count:"animaux",
+         fact:"💡 Le savais-tu ?", habitat:"Où il vit", photo:"Photo", back:"← Tous les animaux", another:"🎲 Un autre animal",
+         err:"Impossible de charger les animaux. Ouvre cette page depuis le site, pas depuis un fichier.",
+         safe:"🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte."},
+    en: {title:"Animals", home:"← Home", search:"Search for an animal…", all:"All", anyHabitat:"Anywhere in the world", random:"🎲 Surprise me",
+         protect:"🛡️ Needs protection", more:"Show more", none:"No animal found. Try another word!", count:"animals",
+         fact:"💡 Did you know?", habitat:"Where it lives", photo:"Photo", back:"← All animals", another:"🎲 Another animal",
+         err:"Could not load the animals. Open this page from the website, not from a file.",
+         safe:"🛡️ A site asks for a password, money or a download? Ask an adult."},
+    pt: {title:"Animais", home:"← Início", search:"Procurar um animal…", all:"Todos", anyHabitat:"Em todo o mundo", random:"🎲 Surpreende-me",
+         protect:"🛡️ Precisa de proteção", more:"Ver mais", none:"Nenhum animal encontrado. Tenta outra palavra!", count:"animais",
+         fact:"💡 Sabias que…?", habitat:"Onde vive", photo:"Foto", back:"← Todos os animais", another:"🎲 Outro animal",
+         err:"Não foi possível carregar os animais. Abre esta página a partir do site, não de um ficheiro.",
+         safe:"🛡️ Um site pede uma palavra-passe, dinheiro ou uma transferência? Pergunta a um adulto."}
+  };
+  var PAGE = 24, CACHE_KEY = "animals-json";
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var lang = store("lang") || (navigator.language || "fr").slice(0, 2);
+  if (!T[lang]) lang = "fr";
+
+  var data = null, order = [], filters = {q: "", cat: "", hab: "", protect: false}, shown = PAGE, listScroll = 0;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+  // Picture, or a big emoji when the file is missing or fails to load.
+  function picture(a, eager) {
+    function fallback() { var d = el("span", "ph", a.emoji); d.setAttribute("role", "img"); d.setAttribute("aria-label", a.name[lang]); return d; }
+    if (!a.image) return fallback();
+    var img = new Image();
+    img.className = "pic"; img.alt = a.name[lang]; img.decoding = "async";
+    if (a.image.width) { img.width = a.image.width; img.height = a.image.height; }
+    if (!eager) img.loading = "lazy";
+    img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(fallback(), img); };
+    img.src = a.image.url;
+    return img;
+  }
+
+  function matches(a) {
+    if (filters.cat && a.category !== filters.cat) return false;
+    if (filters.hab && a.habitat !== filters.hab) return false;
+    if (filters.protect && a.tags.indexOf("endangered") < 0) return false;
+    if (filters.q) {
+      // Each typed word must start a word of the name, scientific name or description.
+      var hay = " " + norm([a.name.fr, a.name.en, a.name.pt, a.scientificName, a.description[lang]].join(" ")).replace(/[^a-z0-9]+/g, " ");
+      return norm(filters.q).split(/\s+/).every(function (w) { return hay.indexOf(" " + w) >= 0; });
+    }
+    return true;
+  }
+
+  function renderList() {
+    var t = T[lang], grid = $("grid"), list = order.filter(matches);
+    grid.innerHTML = "";
+    list.slice(0, shown).forEach(function (a) {
+      var li = el("li"), link = el("a", "card"), txt = el("span", "txt");
+      link.href = "#" + a.id;
+      txt.appendChild(el("b", "", a.name[lang]));
+      txt.appendChild(el("small", "", data.habitats[a.habitat][lang]));
+      link.appendChild(picture(a, false)); link.appendChild(txt);
+      li.appendChild(link); grid.appendChild(li);
+    });
+    $("count").textContent = list.length ? list.length + " " + t.count : t.none;
+    var more = $("showMore");
+    more.textContent = t.more; more.hidden = list.length <= shown;
+  }
+
+  function renderChrome() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    $("title").textContent = "🦁 " + t.title;
+    $("home").textContent = t.home;
+    $("q").placeholder = t.search; $("q").setAttribute("aria-label", t.search);
+    $("random").textContent = t.random;
+    $("safe").textContent = t.safe;
+    var hs = $("habitat"); hs.innerHTML = ""; hs.setAttribute("aria-label", t.habitat);
+    var o = el("option", "", t.anyHabitat); o.value = ""; hs.appendChild(o);
+    Object.keys(data.habitats).forEach(function (k) { var op = el("option", "", data.habitats[k][lang]); op.value = k; hs.appendChild(op); });
+    hs.value = filters.hab;
+    var cats = $("cats"); cats.innerHTML = "";
+    function chip(label, active, fn) {
+      var b = el("button", "chip", label); b.type = "button"; b.setAttribute("aria-pressed", active);
+      b.addEventListener("click", function () { fn(); shown = PAGE; renderChrome(); renderList(); });
+      cats.appendChild(b);
+    }
+    chip(t.all, !filters.cat, function () { filters.cat = ""; });
+    Object.keys(data.categories).forEach(function (k) { chip(data.categories[k][lang], filters.cat === k, function () { filters.cat = k; }); });
+    chip(t.protect, filters.protect, function () { filters.protect = !filters.protect; });
+    var btns = document.querySelectorAll(".langs button");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === lang);
+  }
+
+  function renderDetail(a) {
+    var t = T[lang], v = $("detailView"), colon = lang === "fr" ? " :" : ":";
+    v.innerHTML = "";
+    var box = el("div", "detail"), body = el("div", "body");
+    box.appendChild(picture(a, true));
+    body.appendChild(el("h2", "", a.name[lang]));
+    body.appendChild(el("p", "sci", a.scientificName));
+    var badges = el("p", "badges");
+    badges.appendChild(el("span", "badge", data.categories[a.category][lang]));
+    badges.appendChild(el("span", "badge", t.habitat + colon + " " + data.habitats[a.habitat][lang]));
+    if (a.tags.indexOf("endangered") >= 0) badges.appendChild(el("span", "badge protect", t.protect));
+    body.appendChild(badges);
+    body.appendChild(el("p", "", a.description[lang]));
+    var fact = el("p", "fact"); fact.appendChild(el("b", "", t.fact)); fact.appendChild(document.createTextNode(a.funFact[lang]));
+    body.appendChild(fact);
+    if (a.image) body.appendChild(el("p", "credit", t.photo + colon + " " + a.image.photographer + " · " + a.image.license + " · " + a.image.source));
+    var act = el("div", "actions");
+    var back = el("a", "btn", t.back); back.href = "#"; back.style.textDecoration = "none";
+    var other = el("button", "btn", t.another); other.type = "button";
+    other.addEventListener("click", function () { location.hash = pickRandom(a.id).id; });
+    act.appendChild(back); act.appendChild(other); body.appendChild(act);
+    box.appendChild(body); v.appendChild(box);
+    document.title = a.name[lang];
+  }
+
+  function pickRandom(not) {
+    var pool = data.animals.filter(function (a) { return a.id !== not; });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1)), a = null;
+    if (id) data.animals.forEach(function (x) { if (x.id === id) a = x; });
+    if (a) {
+      if (!$("listView").hidden) listScroll = window.scrollY;
+      $("listView").hidden = true; $("detailView").hidden = false;
+      renderDetail(a); window.scrollTo(0, 0);
+    } else {
+      $("detailView").hidden = true; $("listView").hidden = false;
+      document.title = T[lang].title;
+      window.scrollTo(0, listScroll);
+    }
+  }
+
+  function start(json) {
+    data = json;
+    // Fresh random order on each visit (stable while filtering).
+    if (!order.length) order = shuffle(data.animals);
+    renderChrome(); renderList(); route();
+  }
+
+  $("q").addEventListener("input", function () { filters.q = this.value.trim(); shown = PAGE; renderList(); });
+  $("habitat").addEventListener("change", function () { filters.hab = this.value; shown = PAGE; renderList(); });
+  $("showMore").addEventListener("click", function () { shown += PAGE; renderList(); });
+  $("random").addEventListener("click", function () { location.hash = pickRandom("").id; });
+  window.addEventListener("hashchange", function () { if (data) route(); });
+  document.querySelector(".langs").addEventListener("click", function (e) {
+    var l = e.target.getAttribute && e.target.getAttribute("data-lang");
+    if (l && T[l] && data) { lang = l; store("lang", l); renderChrome(); renderList(); route(); }
+  });
+
+  // Dataset: show the saved copy at once if there is one, then refresh it from the server.
+  var cached = null, cachedText = store(CACHE_KEY);
+  try { cached = cachedText && JSON.parse(cachedText); } catch (e) { cached = null; }
+  if (cached && cached.animals) start(cached);
+  if (!window.fetch) { if (!cached) { $("error").textContent = T[lang].err; $("error").hidden = false; } return; }
+  fetch("animals.json").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
+    if (text === cachedText) return;
+    store(CACHE_KEY, text);
+    start(JSON.parse(text));
+  }).catch(function () {
+    if (!cached) { $("error").textContent = T[lang].err; $("error").hidden = false; $("safe").textContent = T[lang].safe; }
+  });
+})();
+</script>
+</body>
+</html>

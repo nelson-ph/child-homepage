@@ -5,6 +5,9 @@ FILES
 - index.html: lightweight homepage (HTML/CSS + small inline script; no images,
   fonts, analytics, tracking scripts or external assets)
 - bookmarks.html: importable Edge bookmarks grouped by subject
+- animals.html + animals.json + img/animals/: animal gallery (photos stored locally, no
+  extra domain to allow). Like the daily words, it needs the website address
+  (https://nelson-ph.github.io/child-homepage/), not a local file:/// copy.
 - SETUP-GUIDE.txt: installation and parental-control instructions
 
 INSTALL THE HOMEPAGE
@@ -45,6 +48,7 @@ lumni.fr
 logicieleducatif.fr
 lesfondamentaux.reseau-canope.fr
 bbc.co.uk
+world-geography.com (map quiz, embedded in geography.html)
 escolavirtual.pt
 ensina.rtp.pt
 scratch.mit.edu
