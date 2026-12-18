@@ -36,6 +36,7 @@ Keep the child signed into Edge using their child Microsoft account. Test each
 approved site from the child's account.
 
 SUGGESTED DOMAINS TO REVIEW FOR THE ALLOW-LIST
+nelson-ph.github.io (the homepage itself)
 qwantjunior.com
 kiddle.co
 anton.app
@@ -53,6 +54,8 @@ natgeokids.com
 earth.google.com
 tate.org.uk
 autodraw.com
+global-asp.github.io
+africanstorybook.org
 
 IMPORTANT
 - This homepage is only a launcher; it does not itself block other websites.
@@ -65,4 +68,7 @@ IMPORTANT
   A child-oriented search engine is a useful layer, not a guarantee of safety.
 - Some learning platforms include user-generated content, external links,
   accounts or chat features. Review settings and supervise appropriately.
+- African Storybook shows a cookie banner (choose Reject), social-media and
+  donation links, and a "Make" section for creating books. Supervise its first
+  visits. Storybooks African Languages (global-asp.github.io) has none of these.
 - Keep Windows and Edge updated; use a standard (non-admin) child account.

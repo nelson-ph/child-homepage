@@ -65,6 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     <li><a class="tile" href="https://ensina.rtp.pt/1-ciclo/"><span class="ico">📗</span><span><b>RTP Ensina</b></span></a></li>
     <li><a class="tile" href="https://scratch.mit.edu/"><span class="ico">🐱</span><span><b>Scratch</b></span></a></li>
     <li><a class="tile" href="https://www.natgeokids.com/"><span class="ico">🦁</span><span><b>Nat Geo Kids</b></span></a></li>
+    <li><a class="tile" href="https://global-asp.github.io/storybooks-african-languages/"><span class="ico">🌳</span><span><b>Storybooks</b></span></a></li>
   </ul>
 
   <p class="more"><button type="button" id="shuffle" hidden>🔄 Autres idées</button></p>
@@ -91,23 +92,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     {t:"world",i:"🌍", n:"Google Earth", u:"https://earth.google.com/web/"},
     {t:"art",  i:"🎨", n:"RTP Ensina · Pintura", u:"https://ensina.rtp.pt/tema/pintura/"},
     {t:"art",  i:"🖼️", n:"Tate Kids", u:"https://www.tate.org.uk/kids"},
-    {t:"art",  i:"✍️", n:"AutoDraw", u:"https://www.autodraw.com/"}
+    {t:"art",  i:"✍️", n:"AutoDraw", u:"https://www.autodraw.com/"},
+    // African tales (EN/FR/PT, many with audio). Static site, no cookies.
+    {t:"tales",i:"🌳", n:"Storybooks", u:"https://global-asp.github.io/storybooks-african-languages/"}
   ];
 
   // Creative prompt generator (drawing + stories / legends). Pieces combine randomly.
   var P = {
     fr: {story:"✍️ Écris une légende :", draw:"🎨 Dessine :", btn:"🎲 Nouvelle idée",
-         who:["un dragon timide","une sorcière qui a peur du noir","un chevalier minuscule","une licorne qui ne sait pas voler","un renard magicien","une petite fille qui parle aux arbres"],
-         where:["dans un château sous la mer","sur une île qui flotte","dans une forêt de cristal","au sommet d’un volcan","dans une ville de nuages"],
-         what:["cherche un trésor perdu","doit réveiller la lune","a volé une étoile","garde une porte secrète","veut devenir ami avec un géant"]},
+         who:["un dragon timide","une sorcière qui a peur du noir","un chevalier minuscule","une licorne qui ne sait pas voler","un renard magicien","une petite fille qui parle aux arbres","Anansi l’araignée rusée","Compère Lapin","une tortue très sage","un griot qui connaît toutes les histoires","un baobab qui parle"],
+         where:["dans un château sous la mer","sur une île qui flotte","dans une forêt de cristal","au sommet d’un volcan","dans une ville de nuages","au pied d’un grand baobab","sur une île des Caraïbes"],
+         what:["cherche un trésor perdu","doit réveiller la lune","a volé une étoile","garde une porte secrète","veut devenir ami avec un géant","doit partager sa sagesse","aide un ami sans rien demander en retour"]},
     en: {story:"✍️ Write a legend:", draw:"🎨 Draw:", btn:"🎲 New idea",
-         who:["a shy dragon","a witch who is scared of the dark","a tiny knight","a unicorn who can’t fly","a magician fox","a girl who talks to trees"],
-         where:["in a castle under the sea","on a floating island","in a crystal forest","on top of a volcano","in a city made of clouds"],
-         what:["is looking for a lost treasure","must wake up the moon","stole a star","guards a secret door","wants to befriend a giant"]},
+         who:["a shy dragon","a witch who is scared of the dark","a tiny knight","a unicorn who can’t fly","a magician fox","a girl who talks to trees","Anansi the clever spider","Compère Lapin the rabbit","a very wise tortoise","a griot who knows every story","a talking baobab tree"],
+         where:["in a castle under the sea","on a floating island","in a crystal forest","on top of a volcano","in a city made of clouds","under a giant baobab tree","on a Caribbean island"],
+         what:["is looking for a lost treasure","must wake up the moon","stole a star","guards a secret door","wants to befriend a giant","must share their wisdom","helps a friend without asking anything back"]},
     pt: {story:"✍️ Escreve uma lenda:", draw:"🎨 Desenha:", btn:"🎲 Nova ideia",
-         who:["um dragão tímido","uma bruxa com medo do escuro","um cavaleiro minúsculo","um unicórnio que não sabe voar","uma raposa mágica","uma menina que fala com as árvores"],
-         where:["num castelo debaixo do mar","numa ilha que flutua","numa floresta de cristal","no topo de um vulcão","numa cidade de nuvens"],
-         what:["procura um tesouro perdido","tem de acordar a lua","roubou uma estrela","guarda uma porta secreta","quer ser amigo de um gigante"]}
+         who:["um dragão tímido","uma bruxa com medo do escuro","um cavaleiro minúsculo","um unicórnio que não sabe voar","uma raposa mágica","uma menina que fala com as árvores","a aranha esperta Anansi","o coelho Compère Lapin","uma tartaruga muito sábia","um griô que conhece todas as histórias","um embondeiro que fala"],
+         where:["num castelo debaixo do mar","numa ilha que flutua","numa floresta de cristal","no topo de um vulcão","numa cidade de nuvens","debaixo de um grande embondeiro","numa ilha das Caraíbas"],
+         what:["procura um tesouro perdido","tem de acordar a lua","roubou uma estrela","guarda uma porta secreta","quer ser amigo de um gigante","tem de partilhar a sua sabedoria","ajuda um amigo sem pedir nada em troca"]}
   };
   // Word of the day: curated, kid-safe, offline (no external API).
   var W = {
@@ -146,6 +149,38 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
       ["Sussurrar","Falar muito baixinho."]]}
   };
   var wordIdx = Math.floor(Math.random() * 10);
+  // Proverb of the day: African and Caribbean wisdom, shown instead of the word on ~1 load in 3.
+  // Each entry: [proverb, where it comes from, what it means].
+  var V = {
+    fr: {label:"🌳 Proverbe du jour", q:["« "," »"], list:[
+      ["Je suis parce que nous sommes.","Afrique australe, ubuntu","On a besoin les uns des autres."],
+      ["Seul on va plus vite, ensemble on va plus loin.","proverbe africain","L’entraide nous mène plus loin."],
+      ["La sagesse est comme un baobab : personne ne peut l’embrasser tout seul.","Ghana et Togo","Chacun sait un peu ; ensemble, on sait beaucoup."],
+      ["Un seul bracelet ne tinte pas.","Congo","Les grandes choses se font à plusieurs."],
+      ["Ce n’est pas interdit de retourner chercher ce qu’on a oublié.","Ghana, sankofa","On peut apprendre de ses erreurs et de ceux d’avant nous."],
+      ["Piti piti zwazo fè nich li. (Petit à petit, l’oiseau fait son nid.)","Haïti","Avec de la patience, on y arrive."],
+      ["Dèyè mòn, gen mòn. (Derrière les montagnes, il y a des montagnes.)","Haïti","Après un défi en vient un autre : on continue avec courage."],
+      ["Ce n’est pas le jour où la feuille tombe dans l’eau qu’elle pourrit.","Antilles","Les conséquences arrivent plus tard : réfléchis avant d’agir."]]},
+    en: {label:"🌳 Proverb of the day", q:["“","”"], list:[
+      ["I am because we are.","Southern Africa, ubuntu","We need each other."],
+      ["If you want to go fast, go alone. If you want to go far, go together.","African proverb","Helping each other takes us further."],
+      ["Wisdom is like a baobab tree: no one can hug it alone.","Ghana and Togo","Everyone knows a little; together we know a lot."],
+      ["One bracelet alone does not jingle.","Congo","Great things are done together."],
+      ["It is not wrong to go back for what you forgot.","Ghana, sankofa","We can learn from our mistakes and from those before us."],
+      ["Piti piti zwazo fè nich li. (Little by little, the bird builds its nest.)","Haiti","With patience, you get there."],
+      ["Dèyè mòn, gen mòn. (Behind the mountains, there are more mountains.)","Haiti","After one challenge comes another: keep going bravely."],
+      ["A leaf does not rot on the day it falls into the water.","French Caribbean","Consequences come later: think before you act."]]},
+    pt: {label:"🌳 Provérbio do dia", q:["« "," »"], list:[
+      ["Eu sou porque nós somos.","África Austral, ubuntu","Precisamos uns dos outros."],
+      ["Sozinho vais mais depressa, juntos vamos mais longe.","provérbio africano","A entreajuda leva-nos mais longe."],
+      ["A sabedoria é como um embondeiro: ninguém o consegue abraçar sozinho.","Gana e Togo","Cada um sabe um pouco; juntos sabemos muito."],
+      ["Uma pulseira sozinha não tilinta.","Congo","As grandes coisas fazem-se em conjunto."],
+      ["Não é errado voltar atrás para buscar o que esquecemos.","Gana, sankofa","Podemos aprender com os erros e com quem veio antes de nós."],
+      ["Piti piti zwazo fè nich li. (Pouco a pouco, o pássaro faz o ninho.)","Haiti","Com paciência, chegamos lá."],
+      ["Dèyè mòn, gen mòn. (Atrás das montanhas, há mais montanhas.)","Haiti","Depois de um desafio vem outro: continuamos com coragem."],
+      ["A folha não apodrece no dia em que cai na água.","Antilhas","As consequências chegam mais tarde: pensa antes de agir."]]}
+  };
+  var showProverb = Math.random() < 0.34, provIdx = Math.floor(Math.random() * 8);
 
   function prompt() {
     var p = P[lang], story = Math.random() < 0.5;
@@ -156,16 +191,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
   var T = {
     fr: {hello:["Bonjour !","Salut !","Coucou !"], search:"Chercher…", more:"🔄 Autres idées",
          safe:"🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte.",
-         subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin"},
-         ideas:["Lis 10 pages d’un livre.","Dessine ton animal préféré.","Compte de 3 en 3 jusqu’à 60.","Apprends un mot nouveau en anglais.","Écris 3 phrases sur ta journée.","Trouve un pays que tu ne connais pas sur la carte.","Fabrique un petit jeu sur Scratch."]},
+         subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin",tales:"Contes & valeurs"},
+         ideas:["Lis 10 pages d’un livre.","Dessine ton animal préféré.","Compte de 3 en 3 jusqu’à 60.","Apprends un mot nouveau en anglais.","Écris 3 phrases sur ta journée.","Trouve un pays que tu ne connais pas sur la carte.","Fabrique un petit jeu sur Scratch."],
+         values:["Anansi voulait garder toute la sagesse pour lui. Et toi, qu’as-tu partagé aujourd’hui ?","Écris une histoire où quelqu’un est courageux sans se battre.","Dessine quelqu’un qui aide un autre sans rien attendre en retour.","Raconte une fois où tu as dit la vérité alors que c’était difficile.","Compère Lapin est malin… mais est-il toujours gentil ? Écris ce que tu en penses.","Écris un mot gentil pour quelqu’un de ta famille.","Invente une fable avec une tortue : quelle est sa leçon ?"]},
     en: {hello:["Hello!","Hi there!","Welcome!"], search:"Search…", more:"🔄 Other ideas",
          safe:"🛡️ A site asks for a password, money or a download? Ask an adult.",
-         subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art"},
-         ideas:["Read 10 pages of a book.","Draw your favourite animal.","Count in 3s up to 60.","Learn a new word in French.","Write 3 sentences about your day.","Find a country you don’t know on the map.","Make a small game in Scratch."]},
+         subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art",tales:"Tales & values"},
+         ideas:["Read 10 pages of a book.","Draw your favourite animal.","Count in 3s up to 60.","Learn a new word in French.","Write 3 sentences about your day.","Find a country you don’t know on the map.","Make a small game in Scratch."],
+         values:["Anansi wanted to keep all the wisdom for himself. What did you share today?","Write a story where someone is brave without fighting.","Draw someone helping another person without expecting anything back.","Tell about a time you told the truth even though it was hard.","Compère Lapin is clever… but is he always kind? Write what you think.","Write a kind note for someone in your family.","Make up a fable about a tortoise: what is its lesson?"]},
     pt: {hello:["Olá!","Bom dia!","Bem-vindo!"], search:"Pesquisar…", more:"🔄 Outras ideias",
          safe:"🛡️ Um site pede uma palavra-passe, dinheiro ou uma transferência? Pede a um adulto.",
-         subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura"},
-         ideas:["Lê 10 páginas de um livro.","Desenha o teu animal preferido.","Conta de 3 em 3 até 60.","Aprende uma palavra nova em inglês.","Escreve 3 frases sobre o teu dia.","Descobre no mapa um país que não conheces.","Cria um pequeno jogo no Scratch."]}
+         subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura",tales:"Contos & valores"},
+         ideas:["Lê 10 páginas de um livro.","Desenha o teu animal preferido.","Conta de 3 em 3 até 60.","Aprende uma palavra nova em inglês.","Escreve 3 frases sobre o teu dia.","Descobre no mapa um país que não conheces.","Cria um pequeno jogo no Scratch."],
+         values:["O Anansi queria guardar toda a sabedoria só para ele. E tu, o que partilhaste hoje?","Escreve uma história em que alguém é corajoso sem lutar.","Desenha alguém a ajudar outra pessoa sem esperar nada em troca.","Conta uma vez em que disseste a verdade mesmo sendo difícil.","O Compère Lapin é esperto… mas será sempre simpático? Escreve o que pensas.","Escreve uma mensagem simpática para alguém da tua família.","Inventa uma fábula com uma tartaruga: qual é a lição?"]}
   };
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -193,15 +231,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     document.getElementById("shuffle").textContent = t.more;
     document.getElementById("safe").textContent = t.safe;
     var idea = document.getElementById("idea");
-    // 2 loads in 3: creative prompt (what the child loves). Otherwise a general idea.
-    document.getElementById("ideaText").textContent = Math.random() < 0.67 ? prompt() : "💡 " + pick(t.ideas);
+    // ~6 loads in 10: creative prompt (what the child loves); ~2: values question; ~2: general idea.
+    var r = Math.random();
+    document.getElementById("ideaText").textContent = r < 0.6 ? prompt() : r < 0.8 ? "🤝 " + pick(t.values) : "💡 " + pick(t.ideas);
     document.getElementById("reroll").textContent = P[lang].btn;
     idea.hidden = false;
-    var w = W[lang].list[wordIdx % W[lang].list.length], we = document.getElementById("word");
+    var we = document.getElementById("word"), colon = lang === "fr" ? " :" : ":";
     we.innerHTML = "<span></span> <b></b> — <span></span>";
-    we.children[0].textContent = W[lang].label + (lang === "fr" ? " :" : ":");
-    we.children[1].textContent = w[0];
-    we.children[2].textContent = w[1];
+    if (showProverb) {
+      var v = V[lang], pv = v.list[provIdx % v.list.length];
+      we.children[0].textContent = v.label + colon;
+      we.children[1].textContent = v.q[0] + pv[0] + v.q[1];
+      we.children[2].textContent = pv[2] + " (" + pv[1] + ")";
+    } else {
+      var w = W[lang].list[wordIdx % W[lang].list.length];
+      we.children[0].textContent = W[lang].label + colon;
+      we.children[1].textContent = w[0];
+      we.children[2].textContent = w[1];
+    }
     we.hidden = false;
 
     var ul = document.getElementById("tiles");
