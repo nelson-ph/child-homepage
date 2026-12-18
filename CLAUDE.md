@@ -43,7 +43,7 @@ Separate page (keeps the homepage one calm screen), linked by a last tile on the
 
 ## Map quiz (`geography.html`)
 
-Own page embedding an iframe of `world-geography.com/<continent>-map-quiz/?embed=1`. Continent of the week (Monday start): africa, americas, europe, asia, oceania, cycling. Homepage tile shows ~1 load in 3 (`Math.random() < 0.34`). Only page with an external asset; `world-geography.com` must be on the allow-list. Quiz UI is English only.
+Own page embedding an iframe of `world-geography.com/<continent>-map-quiz/?embed=1`. Continent of the week (Monday start): africa, americas, europe, asia, oceania, cycling. Homepage tile always shown (last, after animals). Only page with an external asset; `world-geography.com` must be on the allow-list. Quiz UI is English only.
 
 ## Other files
 

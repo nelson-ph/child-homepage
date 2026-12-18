@@ -18,22 +18,22 @@ h1{font-size:1.9rem;line-height:1.2;margin:0}
 .langs button{display:inline-flex;align-items:center;gap:6px}
 .langs .flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
 .langs button[aria-pressed="true"]{background:#24324a;border-color:#24324a;color:#fff}
-form{display:flex;gap:8px;margin:22px 0 8px}
+form{display:flex;gap:8px;margin:16px 0 8px}
 input[type=search]{flex:1;min-width:0;font:inherit;padding:12px 16px;border:2px solid #cfdbeb;border-radius:14px;background:#fff;color:#24324a}
 form button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:14px;background:#2f6fd0;color:#fff;cursor:pointer}
-.idea{margin:20px 0;padding:14px 18px;background:#fff8e1;border-radius:14px;font-size:1.1rem}
+.idea{margin:14px 0 16px;padding:10px 18px;background:#fff8e1;border-radius:14px;font-size:1.1rem}
 .word{margin:-8px 0 20px;padding:12px 18px;background:#eef6ee;border-radius:14px;font-size:.95rem}
 .vocab{margin:-8px 0 20px;padding:12px 18px;background:#eef3fb;border-radius:14px}
 .vocab h2{font-size:1.05rem;margin:0}
 .vocab .hint{margin:2px 0 6px;font-size:.9rem;color:#5d6b80}
-.vocab ul{margin:0;padding:0;list-style:none}
-.vocab li{padding:6px 0;border-top:1px solid #dbe5f3}
+.vocab ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.vocab li{padding:6px 0;border-top:1px solid #dbe5f3;min-width:0}
 .vocab .tr{color:#5d6b80;font-size:.9rem}
 .vocab .ex{display:block;font-size:.9rem;font-style:italic}
 .vocab details{display:inline;margin-left:6px}
 .vocab summary{display:inline;cursor:pointer;color:#2f6fd0;font-size:.9rem}
 .vocab button,.idea button{font:inherit;font-size:.85rem;margin-left:6px;padding:4px 12px;border:2px solid #ecd9a0;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
-.animal{display:flex;align-items:center;gap:14px;margin:-8px 0 20px;padding:10px 14px 10px 10px;background:#fff;border:2px solid #e3eaf3;border-radius:14px;color:inherit;text-decoration:none}
+.side{display:flex;gap:12px;margin:-8px 0 20px}.side>*{flex:1 1 0;min-width:0;margin:0!important}.animal{display:flex;align-items:center;gap:14px;margin:-8px 0 20px;padding:10px 14px 10px 10px;background:#fff;border:2px solid #e3eaf3;border-radius:14px;color:inherit;text-decoration:none}
 .animal:hover{border-color:#9dbbe8}
 .animal img{flex:none;width:112px;height:84px;object-fit:cover;border-radius:10px;background:#e8eef7}
 .animal small{display:block;color:#5d6b80;font-size:.85rem}
@@ -51,6 +51,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
 .more{margin-top:14px;text-align:center}
 .more button{font:inherit;font-size:.95rem;padding:8px 16px;border:2px solid #cfdbeb;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
 .safe{margin-top:28px;color:#5d6b80;font-size:.9rem;text-align:center}
+@media (max-width:640px){.vocab ul{grid-template-columns:1fr}.side{flex-direction:column}}
 @media (max-width:480px){body{font-size:17px}h1{font-size:1.5rem}}
 </style>
 </head>
@@ -79,12 +80,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     <p class="hint"><button type="button" id="vocabMore" hidden></button></p>
   </section>
 
+  <div class="side">
   <p class="word" id="word" hidden></p>
 
   <a class="animal" id="animal" href="animals.html" hidden>
     <img id="animalImg" alt="" width="112" height="84">
     <span><small id="animalLabel"></small><b id="animalName"></b><span id="animalFact"></span></span>
   </a>
+  </div>
 
   <ul class="grid" id="tiles">
     <!-- Fallback when JavaScript is off: show everything. -->
@@ -341,14 +344,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     al.innerHTML = '<span class="ico" aria-hidden="true">🦁</span><span><b></b></span>';
     al.querySelector("b").textContent = t.subj.animals;
     an.appendChild(al); ul.appendChild(an);
-    // Map quiz (own page, continent of the week). Shown ~1 load in 3, so it stays a treat.
-    if (Math.random() < 0.34) {
-      var gl = document.createElement("li"), ga = document.createElement("a");
-      ga.className = "tile"; ga.href = "geography.html";
-      ga.innerHTML = '<span class="ico" aria-hidden="true">🗺️</span><span><b></b></span>';
-      ga.querySelector("b").textContent = t.subj.geo;
-      gl.appendChild(ga); ul.appendChild(gl);
-    }
+    // Map quiz (own page, continent of the week). Always shown, after the animals tile.
+    var gl = document.createElement("li"), ga = document.createElement("a");
+    ga.className = "tile"; ga.href = "geography.html";
+    ga.innerHTML = '<span class="ico" aria-hidden="true">🗺️</span><span><b></b></span>';
+    ga.querySelector("b").textContent = t.subj.geo;
+    gl.appendChild(ga); ul.appendChild(gl);
 
     renderAnimal();
     var btns = document.querySelectorAll(".langs button");
