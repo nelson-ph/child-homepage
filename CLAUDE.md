@@ -16,7 +16,7 @@ Parent also wants moral values taught through tales, with African / Caribbean ro
 - One language at a time; FR/EN/PT buttons, choice saved in `localStorage` (default from `navigator.language`, fallback FR).
 - Content changes on each load (random), so it stays fresh.
 - Links open in the same tab (fewer tabs).
-- No flag emojis: Windows/Edge shows them as letters. Use text labels.
+- No flag emojis: Windows/Edge shows them as letters. Language buttons use inline SVG flags + text label (FR/EN/PT).
 - No external assets, APIs, fonts, analytics. Everything inline in `index.html`, except `vocab.json` and `proverbs.json` (same origin, fetched; page falls back to `W` if they fail, e.g. opened as a local file). Page must still work with JS off (static fallback tile list).
 - HTML, not Markdown: browsers show `.md` as raw text.
 
