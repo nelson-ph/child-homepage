@@ -8,6 +8,7 @@ Browser start page for a 9-year-old (trilingual FR / EN / PT), used in Microsoft
 ## Child's interests
 
 Drawing / painting, writing stories, fantasy and legends. Content should lean that way.
+Parent also wants moral values taught through tales, with African / Caribbean roots (family heritage).
 
 ## Design rules (agreed with parent)
 
@@ -23,12 +24,12 @@ Drawing / painting, writing stories, fantasy and legends. Content should lean th
 
 1. Greeting (random per language) + language buttons.
 2. Search box → Qwant Junior (`https://www.qwantjunior.com/?q=`).
-3. Creative prompt box: random "Write a legend: who + where + what" or "Draw: who + where" (`P` object); 🎲 button rerolls. ~1 in 3 loads shows a general activity instead (`T[lang].ideas`).
-4. Word of the day: curated kid-safe list, 10 words per language (`W` object). External random-word API was rejected (English only, unfiltered, extra allow-list domain).
+3. Creative prompt box: random "Write a legend: who + where + what" or "Draw: who + where" (`P` object, includes African/Caribbean folk-tale characters: Anansi, Compère Lapin, tortoise, griot, baobab); 🎲 button rerolls. ~2 in 10 loads show a values question (`T[lang].values`), ~2 in 10 a general activity (`T[lang].ideas`).
+4. Word of the day: curated kid-safe list, 10 words per language (`W` object). External random-word API was rejected (English only, unfiltered, extra allow-list domain). ~1 load in 3 shows a proverb of the day instead (`V` object: African and Caribbean proverbs with origin + meaning).
 5. Tiles: one random site per subject from `SITES` (`t` subject, `i` emoji, `n` name, `u` URL). Subject `art` is always first, shown wide/pink (`.feature`). 🔄 button reshuffles.
 6. One-line safety reminder (password / money / download → ask an adult).
 
-Subjects: math, fr, en, pt, code, world, art. Labels per language in `T[lang].subj` — add one there when adding a subject.
+Subjects: math, fr, en, pt, code, world, art, tales (African tales & values). Labels per language in `T[lang].subj` — add one there when adding a subject.
 
 ## Other files
 
