@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "about": "African and Caribbean proverbs. One per week, in file order (wraps around). Keep id unique.",
+  "proverbs": [
+    {
+      "id": "ubuntu",
+      "text": {
+        "english": "I am because we are.",
+        "portuguese": "Eu sou porque nós somos.",
+        "french": "Je suis parce que nous sommes."
+      },
+      "origin": {
+        "english": "Southern Africa, ubuntu",
+        "portuguese": "África Austral, ubuntu",
+        "french": "Afrique australe, ubuntu"
+      },
+      "meaning": {
+        "english": "We need each other.",
+        "portuguese": "Precisamos uns dos outros.",
+        "french": "On a besoin les uns des autres."
+      }
+    },
+    {
+      "id": "go-far-together",
+      "text": {
+        "english": "If you want to go fast, go alone. If you want to go far, go together.",
+        "portuguese": "Sozinho vais mais depressa, juntos vamos mais longe.",
+        "french": "Seul on va plus vite, ensemble on va plus loin."
+      },
+      "origin": {
+        "english": "African proverb",
+        "portuguese": "provérbio africano",
+        "french": "proverbe africain"
+      },
+      "meaning": {
+        "english": "Helping each other takes us further.",
+        "portuguese": "A entreajuda leva-nos mais longe.",
+        "french": "L’entraide nous mène plus loin."
+      }
+    },
+    {
+      "id": "wisdom-baobab",
+      "text": {
+        "english": "Wisdom is like a baobab tree: no one can hug it alone.",
+        "portuguese": "A sabedoria é como um embondeiro: ninguém o consegue abraçar sozinho.",
+        "french": "La sagesse est comme un baobab : personne ne peut l’embrasser tout seul."
+      },
+      "origin": {
+        "english": "Ghana and Togo",
+        "portuguese": "Gana e Togo",
+        "french": "Ghana et Togo"
+      },
+      "meaning": {
+        "english": "Everyone knows a little; together we know a lot.",
+        "portuguese": "Cada um sabe um pouco; juntos sabemos muito.",
+        "french": "Chacun sait un peu ; ensemble, on sait beaucoup."
+      }
+    },
+    {
+      "id": "one-bracelet",
+      "text": {
+        "english": "One bracelet alone does not jingle.",
+        "portuguese": "Uma pulseira sozinha não tilinta.",
+        "french": "Un seul bracelet ne tinte pas."
+      },
+      "origin": {
+        "english": "Congo",
+        "portuguese": "Congo",
+        "french": "Congo"
+      },
+      "meaning": {
+        "english": "Great things are done together.",
+        "portuguese": "As grandes coisas fazem-se em conjunto.",
+        "french": "Les grandes choses se font à plusieurs."
+      }
+    },
+    {
+      "id": "sankofa",
+      "text": {
+        "english": "It is not wrong to go back for what you forgot.",
+        "portuguese": "Não é errado voltar atrás para buscar o que esquecemos.",
+        "french": "Ce n’est pas interdit de retourner chercher ce qu’on a oublié."
+      },
+      "origin": {
+        "english": "Ghana, sankofa",
+        "portuguese": "Gana, sankofa",
+        "french": "Ghana, sankofa"
+      },
+      "meaning": {
+        "english": "We can learn from our mistakes and from those before us.",
+        "portuguese": "Podemos aprender com os erros e com quem veio antes de nós.",
+        "french": "On peut apprendre de ses erreurs et de ceux d’avant nous."
+      }
+    },
+    {
+      "id": "little-by-little",
+      "text": {
+        "english": "Piti piti zwazo fè nich li. (Little by little, the bird builds its nest.)",
+        "portuguese": "Piti piti zwazo fè nich li. (Pouco a pouco, o pássaro faz o ninho.)",
+        "french": "Piti piti zwazo fè nich li. (Petit à petit, l’oiseau fait son nid.)"
+      },
+      "origin": {
+        "english": "Haiti",
+        "portuguese": "Haiti",
+        "french": "Haïti"
+      },
+      "meaning": {
+        "english": "With patience, you get there.",
+        "portuguese": "Com paciência, chegamos lá.",
+        "french": "Avec de la patience, on y arrive."
+      }
+    },
+    {
+      "id": "behind-mountains",
+      "text": {
+        "english": "Dèyè mòn, gen mòn. (Behind the mountains, there are more mountains.)",
+        "portuguese": "Dèyè mòn, gen mòn. (Atrás das montanhas, há mais montanhas.)",
+        "french": "Dèyè mòn, gen mòn. (Derrière les montagnes, il y a des montagnes.)"
+      },
+      "origin": {
+        "english": "Haiti",
+        "portuguese": "Haiti",
+        "french": "Haïti"
+      },
+      "meaning": {
+        "english": "After one challenge comes another: keep going bravely.",
+        "portuguese": "Depois de um desafio vem outro: continuamos com coragem.",
+        "french": "Après un défi en vient un autre : on continue avec courage."
+      }
+    },
+    {
+      "id": "leaf-in-water",
+      "text": {
+        "english": "A leaf does not rot on the day it falls into the water.",
+        "portuguese": "A folha não apodrece no dia em que cai na água.",
+        "french": "Ce n’est pas le jour où la feuille tombe dans l’eau qu’elle pourrit."
+      },
+      "origin": {
+        "english": "French Caribbean",
+        "portuguese": "Antilhas",
+        "french": "Antilles"
+      },
+      "meaning": {
+        "english": "Consequences come later: think before you act.",
+        "portuguese": "As consequências chegam mais tarde: pensa antes de agir.",
+        "french": "Les conséquences arrivent plus tard : réfléchis avant d’agir."
+      }
+    }
+  ]
+}

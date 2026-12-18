@@ -21,7 +21,16 @@ input[type=search]{flex:1;min-width:0;font:inherit;padding:12px 16px;border:2px 
 form button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:14px;background:#2f6fd0;color:#fff;cursor:pointer}
 .idea{margin:20px 0;padding:14px 18px;background:#fff8e1;border-radius:14px;font-size:1.1rem}
 .word{margin:-8px 0 20px;padding:12px 18px;background:#eef6ee;border-radius:14px;font-size:.95rem}
-.idea button{font:inherit;font-size:.85rem;margin-left:6px;padding:4px 12px;border:2px solid #ecd9a0;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
+.vocab{margin:-8px 0 20px;padding:12px 18px;background:#eef3fb;border-radius:14px}
+.vocab h2{font-size:1.05rem;margin:0}
+.vocab .hint{margin:2px 0 6px;font-size:.9rem;color:#5d6b80}
+.vocab ul{margin:0;padding:0;list-style:none}
+.vocab li{padding:6px 0;border-top:1px solid #dbe5f3}
+.vocab .tr{color:#5d6b80;font-size:.9rem}
+.vocab .ex{display:block;font-size:.9rem;font-style:italic}
+.vocab details{display:inline;margin-left:6px}
+.vocab summary{display:inline;cursor:pointer;color:#2f6fd0;font-size:.9rem}
+.vocab button,.idea button{font:inherit;font-size:.85rem;margin-left:6px;padding:4px 12px;border:2px solid #ecd9a0;border-radius:999px;background:#fff;color:#24324a;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;background:#fff;border:2px solid #e3eaf3;border-radius:16px;color:inherit;text-decoration:none}
 .feature{grid-column:1/-1}
@@ -54,6 +63,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
   </form>
 
   <div class="idea" id="idea" hidden><span id="ideaText"></span> <button type="button" id="reroll"></button></div>
+
+  <section class="vocab" id="vocab" hidden>
+    <h2 id="vocabTitle"></h2>
+    <p class="hint" id="vocabHint"></p>
+    <ul id="vocabList"></ul>
+    <p class="hint"><button type="button" id="vocabMore" hidden></button></p>
+  </section>
 
   <p class="word" id="word" hidden></p>
 
@@ -149,38 +165,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
       ["Sussurrar","Falar muito baixinho."]]}
   };
   var wordIdx = Math.floor(Math.random() * 10);
-  // Proverb of the day: African and Caribbean wisdom, shown instead of the word on ~1 load in 3.
-  // Each entry: [proverb, where it comes from, what it means].
-  var V = {
-    fr: {label:"🌳 Proverbe du jour", q:["« "," »"], list:[
-      ["Je suis parce que nous sommes.","Afrique australe, ubuntu","On a besoin les uns des autres."],
-      ["Seul on va plus vite, ensemble on va plus loin.","proverbe africain","L’entraide nous mène plus loin."],
-      ["La sagesse est comme un baobab : personne ne peut l’embrasser tout seul.","Ghana et Togo","Chacun sait un peu ; ensemble, on sait beaucoup."],
-      ["Un seul bracelet ne tinte pas.","Congo","Les grandes choses se font à plusieurs."],
-      ["Ce n’est pas interdit de retourner chercher ce qu’on a oublié.","Ghana, sankofa","On peut apprendre de ses erreurs et de ceux d’avant nous."],
-      ["Piti piti zwazo fè nich li. (Petit à petit, l’oiseau fait son nid.)","Haïti","Avec de la patience, on y arrive."],
-      ["Dèyè mòn, gen mòn. (Derrière les montagnes, il y a des montagnes.)","Haïti","Après un défi en vient un autre : on continue avec courage."],
-      ["Ce n’est pas le jour où la feuille tombe dans l’eau qu’elle pourrit.","Antilles","Les conséquences arrivent plus tard : réfléchis avant d’agir."]]},
-    en: {label:"🌳 Proverb of the day", q:["“","”"], list:[
-      ["I am because we are.","Southern Africa, ubuntu","We need each other."],
-      ["If you want to go fast, go alone. If you want to go far, go together.","African proverb","Helping each other takes us further."],
-      ["Wisdom is like a baobab tree: no one can hug it alone.","Ghana and Togo","Everyone knows a little; together we know a lot."],
-      ["One bracelet alone does not jingle.","Congo","Great things are done together."],
-      ["It is not wrong to go back for what you forgot.","Ghana, sankofa","We can learn from our mistakes and from those before us."],
-      ["Piti piti zwazo fè nich li. (Little by little, the bird builds its nest.)","Haiti","With patience, you get there."],
-      ["Dèyè mòn, gen mòn. (Behind the mountains, there are more mountains.)","Haiti","After one challenge comes another: keep going bravely."],
-      ["A leaf does not rot on the day it falls into the water.","French Caribbean","Consequences come later: think before you act."]]},
-    pt: {label:"🌳 Provérbio do dia", q:["« "," »"], list:[
-      ["Eu sou porque nós somos.","África Austral, ubuntu","Precisamos uns dos outros."],
-      ["Sozinho vais mais depressa, juntos vamos mais longe.","provérbio africano","A entreajuda leva-nos mais longe."],
-      ["A sabedoria é como um embondeiro: ninguém o consegue abraçar sozinho.","Gana e Togo","Cada um sabe um pouco; juntos sabemos muito."],
-      ["Uma pulseira sozinha não tilinta.","Congo","As grandes coisas fazem-se em conjunto."],
-      ["Não é errado voltar atrás para buscar o que esquecemos.","Gana, sankofa","Podemos aprender com os erros e com quem veio antes de nós."],
-      ["Piti piti zwazo fè nich li. (Pouco a pouco, o pássaro faz o ninho.)","Haiti","Com paciência, chegamos lá."],
-      ["Dèyè mòn, gen mòn. (Atrás das montanhas, há mais montanhas.)","Haiti","Depois de um desafio vem outro: continuamos com coragem."],
-      ["A folha não apodrece no dia em que cai na água.","Antilhas","As consequências chegam mais tarde: pensa antes de agir."]]}
-  };
-  var showProverb = Math.random() < 0.34, provIdx = Math.floor(Math.random() * 8);
+  // Proverb of the week: list in proverbs.json (same origin), one per week in file order. Labels here.
+  var VL = {fr:{label:"🌳 Proverbe de la semaine", q:["« "," »"]},
+            en:{label:"🌳 Proverb of the week", q:["“","”"]},
+            pt:{label:"🌳 Provérbio da semana", q:["« "," »"]}};
+  var proverbs = null;
 
   function prompt() {
     var p = P[lang], story = Math.random() < 0.5;
@@ -191,16 +180,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
   var T = {
     fr: {hello:["Bonjour !","Salut !","Coucou !"], search:"Chercher…", more:"🔄 Autres idées",
          safe:"🛡️ Un site demande un mot de passe, de l’argent ou un téléchargement ? Demande à un adulte.",
+         vocab:{title:"📚 5 mots du jour",hint:"✍️ Invente une phrase avec chaque mot.",rev:"🔁 Révision de la semaine",revHint:"Te souviens-tu ? Dis chaque mot dans les deux autres langues, puis écris une phrase.",show:"Voir",more:"🎲 Autres mots"},
          subj:{math:"Maths",fr:"Français",en:"Anglais",pt:"Portugais",code:"Créer",world:"Découvrir",art:"Dessin",tales:"Contes & valeurs"},
          ideas:["Lis 10 pages d’un livre.","Dessine ton animal préféré.","Compte de 3 en 3 jusqu’à 60.","Apprends un mot nouveau en anglais.","Écris 3 phrases sur ta journée.","Trouve un pays que tu ne connais pas sur la carte.","Fabrique un petit jeu sur Scratch."],
          values:["Anansi voulait garder toute la sagesse pour lui. Et toi, qu’as-tu partagé aujourd’hui ?","Écris une histoire où quelqu’un est courageux sans se battre.","Dessine quelqu’un qui aide un autre sans rien attendre en retour.","Raconte une fois où tu as dit la vérité alors que c’était difficile.","Compère Lapin est malin… mais est-il toujours gentil ? Écris ce que tu en penses.","Écris un mot gentil pour quelqu’un de ta famille.","Invente une fable avec une tortue : quelle est sa leçon ?"]},
     en: {hello:["Hello!","Hi there!","Welcome!"], search:"Search…", more:"🔄 Other ideas",
          safe:"🛡️ A site asks for a password, money or a download? Ask an adult.",
+         vocab:{title:"📚 5 words of the day",hint:"✍️ Make up a sentence with each word.",rev:"🔁 Weekly review",revHint:"Do you remember? Say each word in the other two languages, then write a sentence.",show:"Show",more:"🎲 Other words"},
          subj:{math:"Maths",fr:"French",en:"English",pt:"Portuguese",code:"Create",world:"Discover",art:"Art",tales:"Tales & values"},
          ideas:["Read 10 pages of a book.","Draw your favourite animal.","Count in 3s up to 60.","Learn a new word in French.","Write 3 sentences about your day.","Find a country you don’t know on the map.","Make a small game in Scratch."],
          values:["Anansi wanted to keep all the wisdom for himself. What did you share today?","Write a story where someone is brave without fighting.","Draw someone helping another person without expecting anything back.","Tell about a time you told the truth even though it was hard.","Compère Lapin is clever… but is he always kind? Write what you think.","Write a kind note for someone in your family.","Make up a fable about a tortoise: what is its lesson?"]},
     pt: {hello:["Olá!","Bom dia!","Bem-vindo!"], search:"Pesquisar…", more:"🔄 Outras ideias",
          safe:"🛡️ Um site pede uma palavra-passe, dinheiro ou uma transferência? Pede a um adulto.",
+         vocab:{title:"📚 5 palavras do dia",hint:"✍️ Inventa uma frase com cada palavra.",rev:"🔁 Revisão da semana",revHint:"Lembras-te? Diz cada palavra nas outras duas línguas e depois escreve uma frase.",show:"Ver",more:"🎲 Outras palavras"},
          subj:{math:"Matemática",fr:"Francês",en:"Inglês",pt:"Português",code:"Criar",world:"Descobrir",art:"Pintura",tales:"Contos & valores"},
          ideas:["Lê 10 páginas de um livro.","Desenha o teu animal preferido.","Conta de 3 em 3 até 60.","Aprende uma palavra nova em inglês.","Escreve 3 frases sobre o teu dia.","Descobre no mapa um país que não conheces.","Cria um pequeno jogo no Scratch."],
          values:["O Anansi queria guardar toda a sabedoria só para ele. E tu, o que partilhaste hoje?","Escreve uma história em que alguém é corajoso sem lutar.","Desenha alguém a ajudar outra pessoa sem esperar nada em troca.","Conta uma vez em que disseste a verdade mesmo sendo difícil.","O Compère Lapin é esperto… mas será sempre simpático? Escreve o que pensas.","Escreve uma mensagem simpática para alguém da tua família.","Inventa uma fábula com uma tartaruga: qual é a lição?"]}
@@ -213,12 +205,74 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
   if (!T[lang]) lang = "fr";
   var current = [];
 
+  // Daily vocabulary from vocab.json (same origin). Mon–Sat: 5 new words, in order of the file.
+  // Sunday: review of the week's 30 words, 5 at a time. Date-based, so nothing is stored.
+  var KEY = {fr:"french", en:"english", pt:"portuguese"}, vocab = null, vocabDay = [], revision = false;
+  function today() { // local date; weeks start on Monday (1970-01-01 was a Thursday); dow 0 = Monday
+    var n = new Date(), day = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+    return {week: Math.floor((day + 3) / 7), dow: (day + 3) % 7};
+  }
+  function pickVocab() {
+    var d = today(), week = d.week, dow = d.dow;
+    var words = vocab.words, N = words.length, i;
+    revision = dow === 6;
+    function lesson(L) { var r = []; for (var k = 0; k < 5; k++) r.push(words[(L * 5 + k) % N]); return r; }
+    if (!revision) { vocabDay = lesson(week * 6 + dow); return; }
+    var all = [];
+    for (i = 0; i < 6; i++) all = all.concat(lesson(week * 6 + i));
+    for (i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = all[i]; all[i] = all[j]; all[j] = x; }
+    vocabDay = all.slice(0, 5);
+  }
+  function renderVocab() {
+    if (!vocab) return;
+    var v = T[lang].vocab, k = KEY[lang], ul = document.getElementById("vocabList");
+    document.getElementById("vocabTitle").textContent = revision ? v.rev : v.title;
+    document.getElementById("vocabHint").textContent = revision ? v.revHint : v.hint;
+    var more = document.getElementById("vocabMore");
+    more.textContent = v.more; more.hidden = more.parentNode.hidden = !revision;
+    ul.innerHTML = "";
+    vocabDay.forEach(function (w) {
+      var li = document.createElement("li"), others = [];
+      ["fr", "en", "pt"].forEach(function (l) { if (l !== lang) others.push(l.toUpperCase() + " " + w[KEY[l]]); });
+      li.innerHTML = "<b></b> <span class=\"tr\"></span><span class=\"ex\"></span>";
+      li.children[0].textContent = w[k];
+      li.children[1].textContent = "· " + others.join(" · ");
+      li.children[2].textContent = w.example[k];
+      if (revision) { // translations and example hidden until the child has tried
+        var d = document.createElement("details"), s = document.createElement("summary");
+        s.textContent = v.show; d.appendChild(s); d.appendChild(li.children[1]); d.appendChild(li.children[1]);
+        li.appendChild(d);
+      }
+      ul.appendChild(li);
+    });
+    document.getElementById("vocab").hidden = false;
+  }
+
   function shuffleTiles() {
     var bySubject = {};
     SITES.forEach(function (s) { (bySubject[s.t] = bySubject[s.t] || []).push(s); });
     current = Object.keys(bySubject).map(function (k) { return pick(bySubject[k]); });
     // Art first, shown as a wide featured tile (what the child loves most).
     current.sort(function (a, b) { return (b.t === "art") - (a.t === "art"); });
+  }
+
+  function renderWord() {
+    var we = document.getElementById("word"), colon = lang === "fr" ? " :" : ":";
+    we.innerHTML = "<span></span> <b></b> — <span></span>";
+    if (proverbs) {
+      var v = VL[lang], k = KEY[lang], pv = proverbs[today().week % proverbs.length];
+      we.children[0].textContent = v.label + colon;
+      we.children[1].textContent = v.q[0] + pv.text[k] + v.q[1];
+      we.children[2].textContent = pv.meaning[k] + " (" + pv.origin[k] + ")";
+    } else if (vocab) {
+      we.hidden = true;
+    } else {
+      var w = W[lang].list[wordIdx % W[lang].list.length];
+      we.children[0].textContent = W[lang].label + colon;
+      we.children[1].textContent = w[0];
+      we.children[2].textContent = w[1];
+    }
+    we.hidden = !proverbs && !!vocab;
   }
 
   function render() {
@@ -236,20 +290,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     document.getElementById("ideaText").textContent = r < 0.6 ? prompt() : r < 0.8 ? "🤝 " + pick(t.values) : "💡 " + pick(t.ideas);
     document.getElementById("reroll").textContent = P[lang].btn;
     idea.hidden = false;
-    var we = document.getElementById("word"), colon = lang === "fr" ? " :" : ":";
-    we.innerHTML = "<span></span> <b></b> — <span></span>";
-    if (showProverb) {
-      var v = V[lang], pv = v.list[provIdx % v.list.length];
-      we.children[0].textContent = v.label + colon;
-      we.children[1].textContent = v.q[0] + pv[0] + v.q[1];
-      we.children[2].textContent = pv[2] + " (" + pv[1] + ")";
-    } else {
-      var w = W[lang].list[wordIdx % W[lang].list.length];
-      we.children[0].textContent = W[lang].label + colon;
-      we.children[1].textContent = w[0];
-      we.children[2].textContent = w[1];
-    }
-    we.hidden = false;
+    renderVocab();
+    renderWord();
 
     var ul = document.getElementById("tiles");
     ul.innerHTML = "";
@@ -280,8 +322,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a9
     document.getElementById("ideaText").textContent = prompt();
   });
 
+  document.getElementById("vocabMore").addEventListener("click", function () { pickVocab(); renderVocab(); });
+
   shuffleTiles();
   render();
+  // Opened as a local file, fetch fails: the single word of the day (W) stays.
+  function load(url, done) {
+    if (window.fetch) fetch(url).then(function (r) { return r.json(); }).then(done).catch(function () {});
+  }
+  load("vocab.json", function (d) {
+    if (!d.words || !d.words.length) return;
+    vocab = d; pickVocab(); renderVocab(); renderWord();
+  });
+  load("proverbs.json", function (d) {
+    if (!d.proverbs || !d.proverbs.length) return;
+    proverbs = d.proverbs; renderWord();
+  });
 })();
 </script>
 </body>

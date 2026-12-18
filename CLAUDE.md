@@ -17,7 +17,7 @@ Parent also wants moral values taught through tales, with African / Caribbean ro
 - Content changes on each load (random), so it stays fresh.
 - Links open in the same tab (fewer tabs).
 - No flag emojis: Windows/Edge shows them as letters. Use text labels.
-- No external assets, APIs, fonts, analytics. Everything inline in `index.html`. Page must still work with JS off (static fallback tile list).
+- No external assets, APIs, fonts, analytics. Everything inline in `index.html`, except `vocab.json` and `proverbs.json` (same origin, fetched; page falls back to `W` if they fail, e.g. opened as a local file). Page must still work with JS off (static fallback tile list).
 - HTML, not Markdown: browsers show `.md` as raw text.
 
 ## Page structure (`index.html`, single file)
@@ -25,13 +25,18 @@ Parent also wants moral values taught through tales, with African / Caribbean ro
 1. Greeting (random per language) + language buttons.
 2. Search box → Qwant Junior (`https://www.qwantjunior.com/?q=`).
 3. Creative prompt box: random "Write a legend: who + where + what" or "Draw: who + where" (`P` object, includes African/Caribbean folk-tale characters: Anansi, Compère Lapin, tortoise, griot, baobab); 🎲 button rerolls. ~2 in 10 loads show a values question (`T[lang].values`), ~2 in 10 a general activity (`T[lang].ideas`).
-4. Word of the day: curated kid-safe list, 10 words per language (`W` object). External random-word API was rejected (English only, unfiltered, extra allow-list domain). ~1 load in 3 shows a proverb of the day instead (`V` object: African and Caribbean proverbs with origin + meaning).
+4. Daily vocabulary (`vocab.json`, see below), shown above the word box. Mon–Sat: next 5 words in file order (date-based, nothing stored, wraps around). Sunday: weekly review, 5 random of that week's 30 words, translations + example hidden in `<details>`, 🎲 for 5 others. Current language word bold, other two languages small, example sentence in current language, prompt to write a sentence. Texts in `T[lang].vocab`.
+   Word box below: proverb of the week from `proverbs.json`, every load, same one all week (Monday start), file order, wraps. Labels/quotes in `VL`. If `proverbs.json` fails and `vocab.json` too, it shows the word of the day instead: curated kid-safe list, 10 words per language (`W` object). External random-word API was rejected (English only, unfiltered, extra allow-list domain).
 5. Tiles: one random site per subject from `SITES` (`t` subject, `i` emoji, `n` name, `u` URL). Subject `art` is always first, shown wide/pink (`.feature`). 🔄 button reshuffles.
 6. One-line safety reminder (password / money / download → ask an adult).
 
 Subjects: math, fr, en, pt, code, world, art, tales (African tales & values). Labels per language in `T[lang].subj` — add one there when adding a subject.
 
 ## Other files
+
+- `vocab.json`: trilingual words. Each word: `id` (unique, never reuse), `category` (key of `categories`), `english`, `portuguese` (European PT, nouns with article), `french` (nouns with article), `example` {english, portuguese, french}. Words are interleaved by category so each day mixes topics; append new words in the same mixed order. Order change shifts which words fall on which day.
+- `proverbs.json`: African / Caribbean proverbs. Each: `id`, `text`, `origin`, `meaning`, each {english, portuguese, french}. Appending is safe; reordering changes which week shows which.
+- `.claude/launch.json`: local static server (`python3 -m http.server 8765`) for testing; `fetch` needs http, not `file://`.
 
 - `bookmarks.html`: Edge-importable favourites, grouped by subject.
 - `SETUP-GUIDE.txt`: Edge start-page + Family Safety setup, and the domain allow-list.

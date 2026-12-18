@@ -5,7 +5,8 @@ Calm, one-screen browser homepage for a 9-year-old (FR / EN / PT).
 - Big search box (Qwant Junior).
 - 6 tiles: one site per subject, picked at random on each load. "Other ideas" reshuffles.
 - Creative prompt (draw / write a legend) built from random pieces; "New idea" button. Sometimes a general activity instead.
-- Word of the day (curated local list per language, no external API).
+- 5 words of the day from `vocab.json` (EN / PT / FR + example sentence, child writes a sentence with each); Sunday = weekly review.
+- Proverb of the week from `proverbs.json` (African / Caribbean, with origin and meaning).
 - Language buttons (FR/EN/PT); choice remembered in the browser.
 - Single `index.html`, no external assets, no tracking. Works without JavaScript (shows a fixed list).
 
@@ -19,6 +20,10 @@ Markdown is kept only for this README (GitHub renders it).
 
 Open `index.html`, edit the `SITES` list in the `<script>` (`t` = subject, `i` = emoji, `n` = name, `u` = URL).
 Keep the allow-list in `SETUP-GUIDE.txt` and `bookmarks.html` in sync.
+
+## Edit the vocabulary
+
+Add entries to `words` in `vocab.json` (`id`, `category`, `english`, `portuguese`, `french`, `example` in the three languages). Proverbs: add to `proverbs.json` (`id`, `text`, `origin`, `meaning`, each in the three languages). Test locally with `python3 -m http.server` (the page cannot read the JSON when opened as a file).
 
 ## Publish on GitHub Pages
 
